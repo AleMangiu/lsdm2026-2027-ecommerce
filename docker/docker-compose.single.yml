@@ -1,0 +1,32 @@
+# Baseline: ONE mongod with exactly the resources of ONE shard (1 vCPU, 1 GB RAM).
+# It runs as a single-member replica set (rs0) so that, like each shard, it
+# maintains an oplog: this keeps write costs (W1, bulk load) comparable.
+name: lsdm-single
+
+services:
+  mongo-single:
+    image: mongo:7.0
+    container_name: mongo-single
+    command:
+      - mongod
+      - --replSet=rs0
+      - --bind_ip_all
+      - --port=27017
+      - --wiredTigerCacheSizeGB=0.25   # same cache as every shard
+    ports:
+      - "27017:27017"
+    cpus: 1.0
+    mem_limit: 1g
+    memswap_limit: 1g                  # no swap: RAM pressure must be visible
+    # storage_opt: { size: "10G" }     # only works with overlay2 on xfs+pquota (see README)
+    volumes:
+      - single-data:/data/db
+      - ./init:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping: 1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  single-data:

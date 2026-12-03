@@ -1,0 +1,210 @@
+{
+  "per_category": [
+    {
+      "n_reviews": 666667,
+      "n_products": 110659,
+      "category": "All_Beauty",
+      "avg_rating": 3.9608170195914902
+    },
+    {
+      "n_reviews": 666666,
+      "n_products": 346165,
+      "category": "Amazon_Fashion",
+      "avg_rating": 3.9701364701364703
+    },
+    {
+      "n_reviews": 666667,
+      "n_products": 60588,
+      "category": "Appliances",
+      "avg_rating": 4.224801887599056
+    }
+  ],
+  "top10": {
+    "All_Beauty": [
+      {
+        "parent_asin": "B078W2K47L",
+        "title": "[MEDIHEAL] MEDIHEAL X BTS Facial Mask Sheet Special Set/Mask Sheet 10ea + BTS Photocard 14ea (4-Edition Package)",
+        "n": 32,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B01F0RV4G6",
+        "title": "Earth & Sea Spa Essentials Bath Set-Soy Wax Candle, Cotton Bath Cloth, Exfoliating Sponge, Pumice Stone, Wooden Massager Brush, Salts, Bath Soap-Green Gift Set",
+        "n": 29,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00FGA6NC8",
+        "title": "Young Nails False Nail, Diamond Dust",
+        "n": 28,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B0BTT658PQ",
+        "title": "Hair Growth Serum for Women and Men \u2013 100% Made in the USA \u2013 Hair Growth Oil for Hair Loss and Thinning,Soothe and Moisturize Scalp for Thick, Long, Shiny Locks",
+        "n": 27,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00481CYIS",
+        "title": "Enzyme Spray, Nature\ufffds Fresh (22 fl. oz.)",
+        "n": 23,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B019X81S82",
+        "title": "Pack of 24 Axe Deodorant Body Spray 150ml 15 Diffrent Kinds (Lot of 24) 5.07oz New Bottle + Our Travel Size Perfume (Mix)",
+        "n": 22,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B07J1QW41Q",
+        "title": "Jojo Siwa Bow for Girls Bundle, 2 Bows - White with Metallic Rainbow Stars and Blue Tie Dye",
+        "n": 22,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B089FQDTPS",
+        "title": "Every Man Jack Reef Safe SPF 30 Continuous Sunscreen Spray - Water and Sweat Resistant, Fragrance Free, Non-Greasy, Oxybenzone Free, UVA/UVB Full Spectrum Protection - Enriched with Aloe and Vitamin E - 6-ounce",
+        "n": 22,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B01FPUULM6",
+        "title": "Hair Bow - Harry Potter - Gryffindor New Licensed HH487YHPT",
+        "n": 21,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B07WRZYZLC",
+        "title": "OraCoat XyliMelts for Dry Mouth Care 120 count bottles, All Natural, Gluten Free, No Preservatives, Helps Neutralize Acids, Slightly Sweet - Mint Free, 2 bottles (240 discs total)",
+        "n": 21,
+        "avg_rating": 5.0
+      }
+    ],
+    "Amazon_Fashion": [
+      {
+        "parent_asin": "B07YB19RRY",
+        "title": "Vgogfly Slouchy Beanie for Women Winter Hats Knit Warm Skull Ski Cap Faux Fur Pom Pom Hat Warm Ski Baggy Cap Black",
+        "n": 22,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B07H3R88CT",
+        "title": "Do Not Disturb I'm Gaming Funny Cotton Socks Gift for Boyfriend Lover (3 pair)",
+        "n": 21,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B07HMW3B2P",
+        "title": "BeeGreen Folding-Bags-for-Shopping-5-Pack-Ripstop Foldable Eco Friendly Reusable Grocery Bags Heavy Duty Grocery Tote Bags for Beach Hiking XLarge Bags Gifts",
+        "n": 30,
+        "avg_rating": 4.966666666666667
+      },
+      {
+        "parent_asin": "B0BW8C3XD7",
+        "title": "ZUPPAD Baby Beanie Hat 3 Packs Toddler Girls Boys, Baby Hats Winter Warm Knitted Thermal with Fleece Lining, Kids Winter Hat",
+        "n": 28,
+        "avg_rating": 4.964285714285714
+      },
+      {
+        "parent_asin": "B00JANT9V4",
+        "title": "Aiwaylar 5 Hand Carved Polynesian Hawaiian Tiki Style Masks 12 in Tall Turtle Pineapple Colorful Flower Parrot",
+        "n": 25,
+        "avg_rating": 4.96
+      },
+      {
+        "parent_asin": "B07MQCFWXY",
+        "title": "Belovance Leotards for Girls Gymnastics Ballet Dance Leotard with Long Sleeve Sparkle Mermaid Butterfly Blue Pink",
+        "n": 23,
+        "avg_rating": 4.956521739130435
+      },
+      {
+        "parent_asin": "B018OTMOMA",
+        "title": "Women Totoro Cartoon No Show Socks, 3-Pairs (Pink, Gray, Blue) One Size",
+        "n": 21,
+        "avg_rating": 4.9523809523809526
+      },
+      {
+        "parent_asin": "B06WVJFX7J",
+        "title": "Socksmith Womens' Novelty Crew Socks \"Tree Frogs\" - Navy, Sock size 9-11",
+        "n": 21,
+        "avg_rating": 4.9523809523809526
+      },
+      {
+        "parent_asin": "B00EDLY2CO",
+        "title": "Yalu&Freedom Abilly Outback Trading Company Duck Back Oilskin Reproofing Cream",
+        "n": 20,
+        "avg_rating": 4.95
+      },
+      {
+        "parent_asin": "B01N0DN35M",
+        "title": "GAINWELL Metal Shoe Horn 17cm - Leather handle (Dark Brown)",
+        "n": 20,
+        "avg_rating": 4.95
+      }
+    ],
+    "Appliances": [
+      {
+        "parent_asin": "B00LQDJCU4",
+        "title": "Electrolux 134937300 Strike Assembly",
+        "n": 35,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00AF7UQX4",
+        "title": "LG Electronics 4036ER4001B Washing Machine Tub Seal/Gasket",
+        "n": 30,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B07VGCSGTZ",
+        "title": "[FBA] NEW OEM Produced IMV708 W10408179 4389177 for Whirlpool Kitchenaid Kenmore Regrigerator Water Valve by Robertshaw Replacement Part",
+        "n": 30,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B008B7VONG",
+        "title": "American Metal Filter for GE WB06X10359, RHF0503 Microwave Grease Filter, 5-1/16\" x 7-5/8\" x 3/32\", Pack of 2",
+        "n": 28,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B0711X6J9G",
+        "title": "DishWinkle Clean Dirty Dishwasher Indicator, Works INSIDE Your Dishwasher, Totally Unique Concept and Design, Simple and Effortless Operation, Made in the USA by Quality Clever (Blue)",
+        "n": 28,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B01FGC9C3C",
+        "title": "WP3949238 (3949238) Washer Lid Switch for Whirlpool, Kenmore, Kirkland, roper Replaces",
+        "n": 26,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B000FPDO4Y",
+        "title": "EATON WD125 Dryer Electrical Receptacle, V, 30 A, 3 Pole, 3 Wire , Black",
+        "n": 25,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00JCY5KC8",
+        "title": "80040 -10 pack WASHER AGITATOR DOGS 10 pack SETS OF 4 KENMORE MAYTAG NEW",
+        "n": 24,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00LOX0EXU",
+        "title": "GE WR71X10761 Genuine OEM Shelf Trim (Clear) for GE Refrigerator",
+        "n": 24,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B018R606TS",
+        "title": "Samsung DC31-00178A Motor Ac Pump",
+        "n": 24,
+        "avg_rating": 5.0
+      }
+    ]
+  }
+}

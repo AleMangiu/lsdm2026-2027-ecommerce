@@ -1,0 +1,137 @@
+shardingVersion
+{ _id: 1, clusterId: ObjectId('6b1170a917f13d813c1a0c22') }
+---
+shards
+[
+  {
+    _id: 'shard1RS',
+    host: 'shard1RS/shard1:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796305070, i: 2 })
+  },
+  {
+    _id: 'shard2RS',
+    host: 'shard2RS/shard2:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796305070, i: 6 })
+  },
+  {
+    _id: 'shard3RS',
+    host: 'shard3RS/shard3:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796305070, i: 19 })
+  }
+]
+---
+active mongoses
+[ { '7.0.48': 1 } ]
+---
+autosplit
+{ 'Currently enabled': 'yes' }
+---
+automerge
+{ 'Currently enabled': 'no' }
+---
+balancer
+{
+  'Currently enabled': 'no',
+  'Currently running': 'no',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Migration Results for the last 24 hours': 'No recent migrations'
+}
+---
+shardedDataDistribution
+[
+  {
+    ns: 'ecommerce_db.reviews',
+    shards: [
+      {
+        shardName: 'shard2RS',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 681682,
+        ownedSizeBytes: 283579712,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'shard3RS',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 653752,
+        ownedSizeBytes: 273922088,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'shard1RS',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 664566,
+        ownedSizeBytes: 277788588,
+        orphanedSizeBytes: 0
+      }
+    ]
+  },
+  {
+    ns: 'config.system.sessions',
+    shards: [
+      {
+        shardName: 'shard1RS',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 0,
+        ownedSizeBytes: 0,
+        orphanedSizeBytes: 0
+      }
+    ]
+  }
+]
+---
+databases
+[
+  {
+    database: { _id: 'config', primary: 'config', partitioned: true },
+    collections: {
+      'config.system.sessions': {
+        shardKey: { _id: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [ { shard: 'shard1RS', nChunks: 1 } ],
+        chunks: [
+          { min: { _id: MinKey() }, max: { _id: MaxKey() }, 'on shard': 'shard1RS', 'last modified': Timestamp({ t: 1, i: 0 }) }
+        ],
+        tags: []
+      }
+    }
+  },
+  {
+    database: {
+      _id: 'ecommerce_db',
+      primary: 'shard2RS',
+      partitioned: false,
+      version: {
+        uuid: UUID('b79ccf72-eb0f-48e2-87d7-5b048af27954'),
+        timestamp: Timestamp({ t: 1796308231, i: 71 }),
+        lastMod: 1
+      }
+    },
+    collections: {
+      'ecommerce_db.reviews': {
+        shardKey: { parent_asin: 'hashed' },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          { shard: 'shard1RS', nChunks: 2 },
+          { shard: 'shard2RS', nChunks: 2 },
+          { shard: 'shard3RS', nChunks: 2 }
+        ],
+        chunks: [
+          { min: { parent_asin: MinKey() }, max: { parent_asin: Long('-6148914691236517204') }, 'on shard': 'shard3RS', 'last modified': Timestamp({ t: 1, i: 0 }) },
+          { min: { parent_asin: Long('-6148914691236517204') }, max: { parent_asin: Long('-3074457345618258602') }, 'on shard': 'shard3RS', 'last modified': Timestamp({ t: 1, i: 1 }) },
+          { min: { parent_asin: Long('-3074457345618258602') }, max: { parent_asin: Long('0') }, 'on shard': 'shard1RS', 'last modified': Timestamp({ t: 1, i: 2 }) },
+          { min: { parent_asin: Long('0') }, max: { parent_asin: Long('3074457345618258602') }, 'on shard': 'shard1RS', 'last modified': Timestamp({ t: 1, i: 3 }) },
+          { min: { parent_asin: Long('3074457345618258602') }, max: { parent_asin: Long('6148914691236517204') }, 'on shard': 'shard2RS', 'last modified': Timestamp({ t: 1, i: 4 }) },
+          { min: { parent_asin: Long('6148914691236517204') }, max: { parent_asin: MaxKey() }, 'on shard': 'shard2RS', 'last modified': Timestamp({ t: 1, i: 5 }) }
+        ],
+        tags: []
+      }
+    }
+  }
+]

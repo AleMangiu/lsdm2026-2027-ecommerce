@@ -1,0 +1,189 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecommerce_db.reviews",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "parent_asin": {
+        "$eq": "B072XVVSQR"
+      }
+    },
+    "queryHash": "553CF776",
+    "planCacheKey": "2807EAED",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "user_id": 1,
+        "rating": 1,
+        "timestamp": 1,
+        "helpful_vote": 1,
+        "title": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "parent_asin": {
+            "$eq": "B072XVVSQR"
+          }
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "parent_asin": "hashed"
+          },
+          "indexName": "parent_asin_hashed",
+          "isMultiKey": false,
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "parent_asin": [
+              "[-6719052387392639085, -6719052387392639085]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "executionStages": {
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 0,
+      "works": 2,
+      "advanced": 1,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "user_id": 1,
+        "rating": 1,
+        "timestamp": 1,
+        "helpful_vote": 1,
+        "title": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "parent_asin": {
+            "$eq": "B072XVVSQR"
+          }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "parent_asin": "hashed"
+          },
+          "indexName": "parent_asin_hashed",
+          "isMultiKey": false,
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "parent_asin": [
+              "[-6719052387392639085, -6719052387392639085]"
+            ]
+          },
+          "keysExamined": 1,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "command": {
+    "find": "reviews",
+    "filter": {
+      "parent_asin": "B072XVVSQR"
+    },
+    "projection": {
+      "_id": 0,
+      "user_id": 1,
+      "rating": 1,
+      "timestamp": 1,
+      "helpful_vote": 1,
+      "title": 1
+    },
+    "$db": "ecommerce_db"
+  },
+  "serverInfo": {
+    "host": "b2ecf87f3a6c",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796306844,
+        "i": 3000
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796306844,
+      "i": 3000
+    }
+  }
+}

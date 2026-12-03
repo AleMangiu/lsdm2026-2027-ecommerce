@@ -1,0 +1,6 @@
+CONTAINER ID   NAME        CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O         PIDS
+c71c7cb4865f   mongos      0.19%     174.3MiB / 512MiB   34.04%    8.86GB / 14.1GB   0B / 49.2kB       32
+6b8a79c31331   shard2      0.96%     934.9MiB / 1GiB     91.30%    2.91GB / 3.16GB   3.92GB / 4.37GB   98
+7a7621ca5703   configsvr   1.24%     146.8MiB / 1GiB     14.34%    2.5MB / 2.69MB    0B / 24.5MB       108
+5dd0b799c31a   shard3      0.78%     773.8MiB / 1GiB     75.57%    2.83GB / 1.58GB   69.8MB / 2.72GB   98
+c1054fdad182   shard1      1.38%     935.7MiB / 1GiB     91.38%    3.01GB / 2.51GB   236MB / 3.24GB    97

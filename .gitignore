@@ -1,0 +1,10 @@
+data/
+results/raw/
+results_smoke/
+__pycache__/
+*.pyc
+.venv/
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store

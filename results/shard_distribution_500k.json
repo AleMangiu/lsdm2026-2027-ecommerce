@@ -1,0 +1,33 @@
+{
+  "docs_per_shard": [
+    {
+      "shard": "shard3RS",
+      "count": 163028
+    },
+    {
+      "shard": "shard1RS",
+      "count": 166041
+    },
+    {
+      "shard": "shard2RS",
+      "count": 170931
+    }
+  ],
+  "chunks_per_shard": [
+    {
+      "_id": "shard1RS",
+      "chunks": 2
+    },
+    {
+      "_id": "shard2RS",
+      "chunks": 2
+    },
+    {
+      "_id": "shard3RS",
+      "chunks": 2
+    }
+  ],
+  "shard_key": {
+    "parent_asin": "hashed"
+  }
+}

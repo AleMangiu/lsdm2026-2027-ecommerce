@@ -1,0 +1,217 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecommerce_db.reviews",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "timestamp": {
+            "$lt": {
+              "$date": "2019-08-01T15:30:04.968Z"
+            }
+          }
+        },
+        {
+          "rating": {
+            "$gte": 4
+          }
+        },
+        {
+          "timestamp": {
+            "$gte": {
+              "$date": "2019-07-29T15:30:04.968Z"
+            }
+          }
+        }
+      ]
+    },
+    "queryHash": "ACA88D8A",
+    "planCacheKey": "E19F7FCD",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "parent_asin": 1,
+        "rating": 1,
+        "timestamp": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "rating": 1,
+            "timestamp": 1
+          },
+          "indexName": "rating_timestamp",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "rating": [],
+            "timestamp": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "rating": [
+              "[4, inf.0]"
+            ],
+            "timestamp": [
+              "[new Date(1564414204968), new Date(1564673404968))"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2143,
+    "executionTimeMillis": 137,
+    "totalKeysExamined": 2146,
+    "totalDocsExamined": 2143,
+    "executionStages": {
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 2143,
+      "executionTimeMillisEstimate": 126,
+      "works": 2147,
+      "advanced": 2143,
+      "needTime": 3,
+      "needYield": 0,
+      "saveState": 8,
+      "restoreState": 8,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "parent_asin": 1,
+        "rating": 1,
+        "timestamp": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 2143,
+        "executionTimeMillisEstimate": 126,
+        "works": 2147,
+        "advanced": 2143,
+        "needTime": 3,
+        "needYield": 0,
+        "saveState": 8,
+        "restoreState": 8,
+        "isEOF": 1,
+        "docsExamined": 2143,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 2143,
+          "executionTimeMillisEstimate": 0,
+          "works": 2147,
+          "advanced": 2143,
+          "needTime": 3,
+          "needYield": 0,
+          "saveState": 8,
+          "restoreState": 8,
+          "isEOF": 1,
+          "keyPattern": {
+            "rating": 1,
+            "timestamp": 1
+          },
+          "indexName": "rating_timestamp",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "rating": [],
+            "timestamp": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "rating": [
+              "[4, inf.0]"
+            ],
+            "timestamp": [
+              "[new Date(1564414204968), new Date(1564673404968))"
+            ]
+          },
+          "keysExamined": 2146,
+          "seeks": 4,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "command": {
+    "find": "reviews",
+    "filter": {
+      "rating": {
+        "$gte": 4
+      },
+      "timestamp": {
+        "$gte": {
+          "$date": "2019-07-29T15:30:04.968Z"
+        },
+        "$lt": {
+          "$date": "2019-08-01T15:30:04.968Z"
+        }
+      }
+    },
+    "projection": {
+      "_id": 0,
+      "parent_asin": 1,
+      "rating": 1,
+      "timestamp": 1
+    },
+    "$db": "ecommerce_db"
+  },
+  "serverInfo": {
+    "host": "b2ecf87f3a6c",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796306844,
+        "i": 3000
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796306844,
+      "i": 3000
+    }
+  }
+}

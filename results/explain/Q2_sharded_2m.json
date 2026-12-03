@@ -1,0 +1,640 @@
+{
+  "queryPlanner": {
+    "mongosPlannerVersion": 1,
+    "winningPlan": {
+      "stage": "SHARD_MERGE",
+      "shards": [
+        {
+          "shardName": "shard1RS",
+          "connectionString": "shard1RS/shard1:27018",
+          "serverInfo": {
+            "host": "c1054fdad182",
+            "port": 27018,
+            "version": "7.0.48",
+            "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+          },
+          "namespace": "ecommerce_db.reviews",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "$and": [
+              {
+                "timestamp": {
+                  "$lt": {
+                    "$date": "2019-08-01T15:30:04.968Z"
+                  }
+                }
+              },
+              {
+                "rating": {
+                  "$gte": 4
+                }
+              },
+              {
+                "timestamp": {
+                  "$gte": {
+                    "$date": "2019-07-29T15:30:04.968Z"
+                  }
+                }
+              }
+            ]
+          },
+          "queryHash": "ACA88D8A",
+          "planCacheKey": "E19F7FCD",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "_id": 0,
+              "parent_asin": 1,
+              "rating": 1,
+              "timestamp": 1
+            },
+            "inputStage": {
+              "stage": "SHARDING_FILTER",
+              "inputStage": {
+                "stage": "FETCH",
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "keyPattern": {
+                    "rating": 1,
+                    "timestamp": 1
+                  },
+                  "indexName": "rating_timestamp",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "rating": [],
+                    "timestamp": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "rating": [
+                      "[4, inf.0]"
+                    ],
+                    "timestamp": [
+                      "[new Date(1564414204968), new Date(1564673404968))"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "rejectedPlans": []
+        },
+        {
+          "shardName": "shard2RS",
+          "connectionString": "shard2RS/shard2:27018",
+          "serverInfo": {
+            "host": "6b8a79c31331",
+            "port": 27018,
+            "version": "7.0.48",
+            "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+          },
+          "namespace": "ecommerce_db.reviews",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "$and": [
+              {
+                "timestamp": {
+                  "$lt": {
+                    "$date": "2019-08-01T15:30:04.968Z"
+                  }
+                }
+              },
+              {
+                "rating": {
+                  "$gte": 4
+                }
+              },
+              {
+                "timestamp": {
+                  "$gte": {
+                    "$date": "2019-07-29T15:30:04.968Z"
+                  }
+                }
+              }
+            ]
+          },
+          "queryHash": "ACA88D8A",
+          "planCacheKey": "E19F7FCD",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "_id": 0,
+              "parent_asin": 1,
+              "rating": 1,
+              "timestamp": 1
+            },
+            "inputStage": {
+              "stage": "SHARDING_FILTER",
+              "inputStage": {
+                "stage": "FETCH",
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "keyPattern": {
+                    "rating": 1,
+                    "timestamp": 1
+                  },
+                  "indexName": "rating_timestamp",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "rating": [],
+                    "timestamp": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "rating": [
+                      "[4, inf.0]"
+                    ],
+                    "timestamp": [
+                      "[new Date(1564414204968), new Date(1564673404968))"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "rejectedPlans": []
+        },
+        {
+          "shardName": "shard3RS",
+          "connectionString": "shard3RS/shard3:27018",
+          "serverInfo": {
+            "host": "5dd0b799c31a",
+            "port": 27018,
+            "version": "7.0.48",
+            "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+          },
+          "namespace": "ecommerce_db.reviews",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "$and": [
+              {
+                "timestamp": {
+                  "$lt": {
+                    "$date": "2019-08-01T15:30:04.968Z"
+                  }
+                }
+              },
+              {
+                "rating": {
+                  "$gte": 4
+                }
+              },
+              {
+                "timestamp": {
+                  "$gte": {
+                    "$date": "2019-07-29T15:30:04.968Z"
+                  }
+                }
+              }
+            ]
+          },
+          "queryHash": "ACA88D8A",
+          "planCacheKey": "E19F7FCD",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "_id": 0,
+              "parent_asin": 1,
+              "rating": 1,
+              "timestamp": 1
+            },
+            "inputStage": {
+              "stage": "SHARDING_FILTER",
+              "inputStage": {
+                "stage": "FETCH",
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "keyPattern": {
+                    "rating": 1,
+                    "timestamp": 1
+                  },
+                  "indexName": "rating_timestamp",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "rating": [],
+                    "timestamp": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "rating": [
+                      "[4, inf.0]"
+                    ],
+                    "timestamp": [
+                      "[new Date(1564414204968), new Date(1564673404968))"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "rejectedPlans": []
+        }
+      ]
+    }
+  },
+  "executionStats": {
+    "nReturned": 2143,
+    "executionTimeMillis": 27,
+    "totalKeysExamined": 2152,
+    "totalDocsExamined": 2143,
+    "executionStages": {
+      "stage": "SHARD_MERGE",
+      "nReturned": 2143,
+      "executionTimeMillis": 27,
+      "totalKeysExamined": 2152,
+      "totalDocsExamined": 2143,
+      "totalChildMillis": 77,
+      "shards": [
+        {
+          "shardName": "shard1RS",
+          "executionSuccess": true,
+          "nReturned": 696,
+          "executionTimeMillis": 25,
+          "totalKeysExamined": 699,
+          "totalDocsExamined": 696,
+          "executionStages": {
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 696,
+            "executionTimeMillisEstimate": 18,
+            "works": 700,
+            "advanced": 696,
+            "needTime": 3,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 1,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 0,
+              "parent_asin": 1,
+              "rating": 1,
+              "timestamp": 1
+            },
+            "inputStage": {
+              "stage": "SHARDING_FILTER",
+              "nReturned": 696,
+              "executionTimeMillisEstimate": 18,
+              "works": 700,
+              "advanced": 696,
+              "needTime": 3,
+              "needYield": 0,
+              "saveState": 1,
+              "restoreState": 1,
+              "isEOF": 1,
+              "chunkSkips": 0,
+              "inputStage": {
+                "stage": "FETCH",
+                "nReturned": 696,
+                "executionTimeMillisEstimate": 18,
+                "works": 700,
+                "advanced": 696,
+                "needTime": 3,
+                "needYield": 0,
+                "saveState": 1,
+                "restoreState": 1,
+                "isEOF": 1,
+                "docsExamined": 696,
+                "alreadyHasObj": 0,
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nReturned": 696,
+                  "executionTimeMillisEstimate": 0,
+                  "works": 700,
+                  "advanced": 696,
+                  "needTime": 3,
+                  "needYield": 0,
+                  "saveState": 1,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "keyPattern": {
+                    "rating": 1,
+                    "timestamp": 1
+                  },
+                  "indexName": "rating_timestamp",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "rating": [],
+                    "timestamp": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "rating": [
+                      "[4, inf.0]"
+                    ],
+                    "timestamp": [
+                      "[new Date(1564414204968), new Date(1564673404968))"
+                    ]
+                  },
+                  "keysExamined": 699,
+                  "seeks": 4,
+                  "dupsTested": 0,
+                  "dupsDropped": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "shardName": "shard2RS",
+          "executionSuccess": true,
+          "nReturned": 758,
+          "executionTimeMillis": 26,
+          "totalKeysExamined": 761,
+          "totalDocsExamined": 758,
+          "executionStages": {
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 758,
+            "executionTimeMillisEstimate": 26,
+            "works": 762,
+            "advanced": 758,
+            "needTime": 3,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 1,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 0,
+              "parent_asin": 1,
+              "rating": 1,
+              "timestamp": 1
+            },
+            "inputStage": {
+              "stage": "SHARDING_FILTER",
+              "nReturned": 758,
+              "executionTimeMillisEstimate": 26,
+              "works": 762,
+              "advanced": 758,
+              "needTime": 3,
+              "needYield": 0,
+              "saveState": 1,
+              "restoreState": 1,
+              "isEOF": 1,
+              "chunkSkips": 0,
+              "inputStage": {
+                "stage": "FETCH",
+                "nReturned": 758,
+                "executionTimeMillisEstimate": 26,
+                "works": 762,
+                "advanced": 758,
+                "needTime": 3,
+                "needYield": 0,
+                "saveState": 1,
+                "restoreState": 1,
+                "isEOF": 1,
+                "docsExamined": 758,
+                "alreadyHasObj": 0,
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nReturned": 758,
+                  "executionTimeMillisEstimate": 0,
+                  "works": 762,
+                  "advanced": 758,
+                  "needTime": 3,
+                  "needYield": 0,
+                  "saveState": 1,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "keyPattern": {
+                    "rating": 1,
+                    "timestamp": 1
+                  },
+                  "indexName": "rating_timestamp",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "rating": [],
+                    "timestamp": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "rating": [
+                      "[4, inf.0]"
+                    ],
+                    "timestamp": [
+                      "[new Date(1564414204968), new Date(1564673404968))"
+                    ]
+                  },
+                  "keysExamined": 761,
+                  "seeks": 4,
+                  "dupsTested": 0,
+                  "dupsDropped": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "shardName": "shard3RS",
+          "executionSuccess": true,
+          "nReturned": 689,
+          "executionTimeMillis": 26,
+          "totalKeysExamined": 692,
+          "totalDocsExamined": 689,
+          "executionStages": {
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 689,
+            "executionTimeMillisEstimate": 17,
+            "works": 693,
+            "advanced": 689,
+            "needTime": 3,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 1,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 0,
+              "parent_asin": 1,
+              "rating": 1,
+              "timestamp": 1
+            },
+            "inputStage": {
+              "stage": "SHARDING_FILTER",
+              "nReturned": 689,
+              "executionTimeMillisEstimate": 17,
+              "works": 693,
+              "advanced": 689,
+              "needTime": 3,
+              "needYield": 0,
+              "saveState": 1,
+              "restoreState": 1,
+              "isEOF": 1,
+              "chunkSkips": 0,
+              "inputStage": {
+                "stage": "FETCH",
+                "nReturned": 689,
+                "executionTimeMillisEstimate": 17,
+                "works": 693,
+                "advanced": 689,
+                "needTime": 3,
+                "needYield": 0,
+                "saveState": 1,
+                "restoreState": 1,
+                "isEOF": 1,
+                "docsExamined": 689,
+                "alreadyHasObj": 0,
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nReturned": 689,
+                  "executionTimeMillisEstimate": 0,
+                  "works": 693,
+                  "advanced": 689,
+                  "needTime": 3,
+                  "needYield": 0,
+                  "saveState": 1,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "keyPattern": {
+                    "rating": 1,
+                    "timestamp": 1
+                  },
+                  "indexName": "rating_timestamp",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "rating": [],
+                    "timestamp": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "rating": [
+                      "[4, inf.0]"
+                    ],
+                    "timestamp": [
+                      "[new Date(1564414204968), new Date(1564673404968))"
+                    ]
+                  },
+                  "keysExamined": 692,
+                  "seeks": 4,
+                  "dupsTested": 0,
+                  "dupsDropped": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "serverInfo": {
+    "host": "c71c7cb4865f",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "command": {
+    "find": "reviews",
+    "filter": {
+      "rating": {
+        "$gte": 4
+      },
+      "timestamp": {
+        "$gte": {
+          "$date": "2019-07-29T15:30:04.968Z"
+        },
+        "$lt": {
+          "$date": "2019-08-01T15:30:04.968Z"
+        }
+      }
+    },
+    "projection": {
+      "_id": 0,
+      "parent_asin": 1,
+      "rating": 1,
+      "timestamp": 1
+    },
+    "lsid": {
+      "id": {
+        "$binary": {
+          "base64": "FXBUjMd7SdavdENr6eSLjg==",
+          "subType": "04"
+        }
+      }
+    },
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": {
+          "t": 1796308298,
+          "i": 1
+        }
+      },
+      "signature": {
+        "hash": {
+          "$binary": {
+            "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "subType": "00"
+          }
+        },
+        "keyId": 0
+      }
+    },
+    "$db": "ecommerce_db"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796308298,
+        "i": 1
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796308296,
+      "i": 998
+    }
+  }
+}

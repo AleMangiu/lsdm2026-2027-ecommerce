@@ -1,0 +1,210 @@
+{
+  "per_category": [
+    {
+      "category": "All_Beauty",
+      "n_reviews": 166667,
+      "n_products": 54948,
+      "avg_rating": 3.9608980782038437
+    },
+    {
+      "category": "Amazon_Fashion",
+      "n_reviews": 166666,
+      "n_products": 117024,
+      "avg_rating": 3.9722798891195565
+    },
+    {
+      "category": "Appliances",
+      "n_reviews": 166667,
+      "n_products": 32454,
+      "avg_rating": 4.222995554008892
+    }
+  ],
+  "top10": {
+    "All_Beauty": [
+      {
+        "parent_asin": "B09GS65Y1T",
+        "title": "Purpose Gentle Cleansing Wash, 6 oz (Pack of 2)",
+        "n": 29,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B018IU1KK2",
+        "title": "Mane-ly Long Hair Detangler/Polisher 8oz.",
+        "n": 20,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B06XYSBRR3",
+        "title": "GelFinity Gel Matte Top Coat-Soak Off 411548",
+        "n": 20,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00H3WGN9K",
+        "title": "Organic Luxury Handmade 4 Bar Soap Gift Set by KEOMI NATURALS - Gift Boxed & Ready to Give - 100% Pure Essential Oils - PAMPER THEM w/LUXURY WHILE LIFTING THEIR SPIRITS",
+        "n": 30,
+        "avg_rating": 4.966666666666667
+      },
+      {
+        "parent_asin": "B01HC6G4D6",
+        "title": "Mosher Salon Tools Rubber Coated No-slip Grip Croc Hair Styling Clips Black12 Pack",
+        "n": 25,
+        "avg_rating": 4.96
+      },
+      {
+        "parent_asin": "B07M6MXTH2",
+        "title": "Beinou Hair Bow Holder Unicorn Headband Holder Hair Clips Organizer Metal Hoop Hairbow Hanger Alligater Clips Hair Accessories Storage Hair Barrettes Organizer (Hot Pink)",
+        "n": 24,
+        "avg_rating": 4.958333333333333
+      },
+      {
+        "parent_asin": "B08PF6CHBT",
+        "title": "10 Pairs Natural Look Strong Magnetic Waterproof Magnetic Eyelashes Kit With Eyeliner Different Lengths&Densities False Lashes Mirror Case No Glue Needed",
+        "n": 22,
+        "avg_rating": 4.954545454545454
+      },
+      {
+        "parent_asin": "B0BM35X1LF",
+        "title": "FERYES Makeup Sponge Holder with Makeup Sponge\u2013 Eco-Friendly Silicone Beauty Make Up Blender Case and Dry & Wet Use Foundation Sponge for Travel - Khaki (MS Khaki)",
+        "n": 43,
+        "avg_rating": 4.953488372093023
+      },
+      {
+        "parent_asin": "B07SZHBDNJ",
+        "title": "Cerave Moisturizing Cream With Pump For Normal To Dry Skin Value Pack of 2 x 19 Oz (Total 38 Oz)\"",
+        "n": 20,
+        "avg_rating": 4.95
+      },
+      {
+        "parent_asin": "B07C97XHJH",
+        "title": "Unicorn Hair Ties and Bracelet Party Favors - 8 Pack (16 pieces) \u2013 Girls Birthday Party - Premium Quality and Unique Design",
+        "n": 34,
+        "avg_rating": 4.9411764705882355
+      }
+    ],
+    "Amazon_Fashion": [
+      {
+        "parent_asin": "B0BYVSFBRW",
+        "title": "HOLDINA Womens Gloves with Touchscreen Fingers,Winter Gloves Women With Anti-Slip Leather,Fashion Cute Gloves for Women",
+        "n": 36,
+        "avg_rating": 4.916666666666667
+      },
+      {
+        "parent_asin": "B0B9C7WD9W",
+        "title": "ABAMERICA Bouffant Caps with Button and Sweatband,Adjustable Working Hats for Women Men,One Size Fits All",
+        "n": 30,
+        "avg_rating": 4.9
+      },
+      {
+        "parent_asin": "B015WSDBQE",
+        "title": "Spoontiques Eyeglass Case with Lens Cloth",
+        "n": 20,
+        "avg_rating": 4.85
+      },
+      {
+        "parent_asin": "B07MG4ZX4K",
+        "title": "Personal Touch Deluxe Terry Adult Bibs with Closure, 100% Cotton, 3-Pack Size 18X30 (3 Blue)",
+        "n": 20,
+        "avg_rating": 4.85
+      },
+      {
+        "parent_asin": "B003WJZDQW",
+        "title": "Holy Land Market New Covenant Messianic Prayer Shawl Tallit 72\" X 22\" with Bag, Card and Brochure From Israel",
+        "n": 45,
+        "avg_rating": 4.8
+      },
+      {
+        "parent_asin": "B004P3YQEY",
+        "title": "Aussie Chiller Bushie Perforated Golf Hat",
+        "n": 25,
+        "avg_rating": 4.8
+      },
+      {
+        "parent_asin": "B00VSR7JDU",
+        "title": "Carhartt Legacy Gear Bag",
+        "n": 20,
+        "avg_rating": 4.8
+      },
+      {
+        "parent_asin": "B09TXPYLQF",
+        "title": "HotStyle BESTIE Mini Backpack Purse, Multiple Colors and Patterns, Small Sized",
+        "n": 82,
+        "avg_rating": 4.7926829268292686
+      },
+      {
+        "parent_asin": "B077M56Y3J",
+        "title": "COAI Black Obsidian Stone Bracelet Necklace Mala Beads 108",
+        "n": 21,
+        "avg_rating": 4.761904761904762
+      },
+      {
+        "parent_asin": "B0BTTTLP1L",
+        "title": "Smiling Wisdom - Friendship - A Reason Season Lifetime Friend Greeting Card and Leaf Necklace - Growing Together - Women BFF",
+        "n": 29,
+        "avg_rating": 4.758620689655173
+      }
+    ],
+    "Appliances": [
+      {
+        "parent_asin": "B0791N755P",
+        "title": "Prysm Bake Element Replaces WB44K10005 Gray",
+        "n": 32,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00LQDI048",
+        "title": "GE WR49X10283 Genuine OEM Inverter Board for GE Refrigerator",
+        "n": 24,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B0744GRXFK",
+        "title": "279973 Dryer Thermal Cut-Off Fuse Kit Replacement part by BlueStars - Easy to Install - Exact Fit for Whirlpool & Kenmore Dryers - Replaces 3391913 8318314 AP3094323 PS334387",
+        "n": 24,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B07D7DCBTB",
+        "title": "Cable Matters 4 Prong Dryer Cord 6 ft (30 AMP Appliance Power Cord with Dryer Plug, Dryer Power Cord) - 6 Feet (NEMA 14-30P to 4-Wire)",
+        "n": 23,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B07MGJZWTQ",
+        "title": "DPD 285753A Washer Motor Coupler Coupling Kit Replacement for Whirlpool Kenmore - PS1485646, 1195967, 285753AVP, 21003, 280152, 285140, 285743",
+        "n": 23,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00DM8KM82",
+        "title": "Frigidaire 154637401 Inlet Valve",
+        "n": 22,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B015WVJMBE",
+        "title": "Stainless Steel French Press Coffee Maker With Water Level Markings. Bonus Scoop With Bag Clip and Polishing Cloth! Choice of Colors.",
+        "n": 22,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B00VTQFX2Y",
+        "title": "Aprilaire 4839 Humidifier Maintenance Kit with Water Panel Model No. 35 Humidifier Replacement Filter for Aprilaire Whole Home Humidifier Models: 600, 600A, 600M",
+        "n": 20,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B08ZHNZXJ6",
+        "title": "AMI PARTS DG64-00473A Range Burner Dial Knob Oven Knob Compatible with Samsung Gas Range NX58F5700WS NX58K7850SS NX58H5600SS NX58J7750SS NX58H5650WS-Replaces DG64-00472A DG64-00347B DG64-00472B(5pcs)",
+        "n": 20,
+        "avg_rating": 5.0
+      },
+      {
+        "parent_asin": "B073VKD8WJ",
+        "title": "(2023 Update) 4 Packs 80040 Washer Agitator Dogs Replacement Kit by BlueStars - Easy to Install - Exact Fit for Whirlpool & Kenmore Washers - Replaces 285612 285770 3366877 387091",
+        "n": 106,
+        "avg_rating": 4.990566037735849
+      }
+    ]
+  }
+}
