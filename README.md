@@ -39,7 +39,7 @@ single node that has the same resources as one shard.
 | Component | Container | Nodes | Limits | Role |
 |---|---|---|---|---|
 | Single node (baseline) | `mongo-single` | 1 | 1 vCPU / 1 GB | Whole database, same indexes as the cluster. Host port **27017** |
-| Router | `mongos` | 1 | 0.5 vCPU / 512 MB | Only entry point of the cluster. Host port **27018**. Routes SINGLE_SHARD vs SHARD_MERGE |
+| Router | `mongos` | 1 | 2 vCPU / 512 MB (with 0.5 and 1.5 vCPU the router saturated before the shards) | Only entry point of the cluster. Host port **27018**. Routes SINGLE_SHARD vs SHARD_MERGE |
 | Config server | `configsvr` (RS `cfgRS`) | 1 | 0.5 vCPU / 1 GB (0.25 GB is the minimum WiredTiger cache) | Routing metadata, shard key, chunk map |
 | Shards | `shard1..3` (RS `shardNRS`) | 3 | 1 vCPU / 1 GB each | ~1/3 of the `reviews` chunks each |
 | Batch processing | PySpark on the host | 1 | `local[2]`, 2 GB driver (configurable) | `etl_load.py`, `batch_analytics.py` |
@@ -97,8 +97,7 @@ results/                      CSV, explain JSON, figures (created by the runs)
 
 ## 3. Prerequisites
 
-- Docker Engine with Docker Compose v2 (`docker compose`). On Docker Desktop, give the VM **at least 5 vCPU
-  and 6 GB RAM**: the cluster alone is limited to 4 vCPU / 4.5 GB (3 shards x 1 GB + configsvr 1 GB + mongos 0.5 GB), plus Spark and the benchmark client.
+- Docker Engine with Docker Compose v2 (`docker compose`). On Docker Desktop, give the VM **6 vCPU and 6 GB RAM**: the cluster alone is limited to 5.5 vCPU / 4.5 GB (3 shards x 1 vCPU/1 GB + configsvr 0.5 vCPU/1 GB + mongos 2 vCPU/0.5 GB), plus Spark and the benchmark client.
 - **Python 3.10–3.12** (not 3.13+, not officially supported by PySpark 3.5) and **Java 17** (or 11; not 21+, Spark 3.5 fails with `getSubject is not supported`).
 - Internet access the first time: the dataset (a few GB) and the MongoDB Spark connector (downloaded from Maven
   automatically by `spark.jars.packages`).

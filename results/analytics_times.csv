@@ -8,15 +8,6 @@ timestamp,arch,scale,engine,run,seconds,status
 2026-12-03T14:50:11,single,500k,mongo_group_lookup,1,5.049,ok
 2026-12-03T14:50:16,single,500k,mongo_group_lookup,2,5.122,ok
 2026-12-03T14:50:20,single,500k,mongo_group_lookup,3,4.542,ok
-2026-12-03T14:59:57,sharded,500k,spark,1,6.669,ok
-2026-12-03T15:00:00,sharded,500k,spark,2,2.819,ok
-2026-12-03T15:00:04,sharded,500k,spark,3,2.584,ok
-2026-12-03T15:00:28,sharded,500k,mongo_lookup_join,1,22.098,ok
-2026-12-03T15:00:50,sharded,500k,mongo_lookup_join,2,22.362,ok
-2026-12-03T15:01:13,sharded,500k,mongo_lookup_join,3,22.468,ok
-2026-12-03T15:01:18,sharded,500k,mongo_group_lookup,1,5.683,ok
-2026-12-03T15:01:24,sharded,500k,mongo_group_lookup,2,5.415,ok
-2026-12-03T15:01:29,sharded,500k,mongo_group_lookup,3,5.228,ok
 2026-12-03T15:17:09,single,2m,spark,1,16.942,ok
 2026-12-03T15:17:29,single,2m,spark,2,14.198,ok
 2026-12-03T15:17:48,single,2m,spark,3,13.242,ok

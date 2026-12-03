@@ -1,177 +1,0 @@
-### [sharded 500k] stopping the other architecture (never run both at once)
-### [sharded 500k] containers up
- Container shard3 Running 
- Container shard2 Running 
- Container configsvr Running 
- Container shard1 Running 
- Container mongos Running 
-### [sharded 500k] drop DB + init replica sets/sharding/indexes
-Replica set cfgRS already initiated
-OK cfgRS is PRIMARY on configsvr:27019
-Replica set shard1RS already initiated
-OK shard1RS is PRIMARY on shard1:27018
-Replica set shard2RS already initiated
-OK shard2RS is PRIMARY on shard2:27018
-Replica set shard3RS already initiated
-OK shard3RS is PRIMARY on shard3:27018
-Shard shard1RS already added
-Shard shard2RS already added
-Shard shard3RS already added
-RESET=1 -> dropping ecommerce_db
-OK reviews sharded on { parent_asin: "hashed" }
-Indexes on reviews:
-[
-  '_id_',
-  'parent_asin_hashed',
-  'rating_timestamp'
-]
-Indexes on products:
-[
-  '_id_',
-  'parent_asin_unique'
-]
-Shards:
-[
-  {
-    id: 'shard1RS',
-    host: 'shard1RS/shard1:27018',
-    state: 1
-  },
-  {
-    id: 'shard2RS',
-    host: 'shard2RS/shard2:27018',
-    state: 1
-  },
-  {
-    id: 'shard3RS',
-    host: 'shard3RS/shard3:27018',
-    state: 1
-  }
-]
-Chunks of ecommerce_db.reviews per shard:
-[
-  {
-    _id: 'shard1RS',
-    chunks: 2
-  },
-  {
-    _id: 'shard2RS',
-    chunks: 2
-  },
-  {
-    _id: 'shard3RS',
-    chunks: 2
-  }
-]
-Sharded cluster ready.
-### [sharded 500k] Spark bulk load
-:: loading settings :: url = jar:file:/Users/alemangiu/Downloads/lsdm-ecommerce-mongodb/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
-Ivy Default Cache set to: /Users/alemangiu/.ivy2/cache
-The jars for the packages stored in: /Users/alemangiu/.ivy2/jars
-org.mongodb.spark#mongo-spark-connector_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-198f1bfb-ed0b-4197-9d97-e324f43f51c9;1.0
-	confs: [default]
-	found org.mongodb.spark#mongo-spark-connector_2.12;10.3.0 in central
-	found org.mongodb#mongodb-driver-sync;4.8.2 in central
-	[4.8.2] org.mongodb#mongodb-driver-sync;[4.8.1,4.8.99)
-	found org.mongodb#bson;4.8.2 in central
-	found org.mongodb#mongodb-driver-core;4.8.2 in central
-	found org.mongodb#bson-record-codec;4.8.2 in central
-:: resolution report :: resolve 1552ms :: artifacts dl 4ms
-	:: modules in use:
-	org.mongodb#bson;4.8.2 from central in [default]
-	org.mongodb#bson-record-codec;4.8.2 from central in [default]
-	org.mongodb#mongodb-driver-core;4.8.2 from central in [default]
-	org.mongodb#mongodb-driver-sync;4.8.2 from central in [default]
-	org.mongodb.spark#mongo-spark-connector_2.12;10.3.0 from central in [default]
-	---------------------------------------------------------------------
-	|                  |            modules            ||   artifacts   |
-	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-	---------------------------------------------------------------------
-	|      default     |   5   |   1   |   0   |   0   ||   5   |   0   |
-	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-198f1bfb-ed0b-4197-9d97-e324f43f51c9
-	confs: [default]
-	0 artifacts copied, 5 already retrieved (0kB/2ms)
-26/12/03 15:54:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 11:>                                                         (0 + 2) / 2][Stage 13:===========================================>              (6 + 2) / 8]                                                                                26/12/03 15:54:20 WARN CaseInsensitiveStringMap: Converting duplicated key maxbatchsize into CaseInsensitiveStringMap.
-[Stage 19:>                                                         (0 + 2) / 2]                                                                                26/12/03 15:54:26 WARN CaseInsensitiveStringMap: Converting duplicated key maxbatchsize into CaseInsensitiveStringMap.
-[Stage 21:>                                                         (0 + 2) / 8][Stage 21:==============>                                           (2 + 2) / 8][Stage 21:=============================>                            (4 + 2) / 8][Stage 21:===========================================>              (6 + 2) / 8]                                                                                loaded 204426 docs into products in 6.0s (33805 docs/s)
-loaded 500000 docs into reviews in 5.3s (94289 docs/s)
-### [sharded 500k] waiting for balanced chunks, then stopping the balancer
-balancer compliant for ecommerce_db.reviews
-balancer stopped for the measurement phase
-### [sharded 500k] benchmark matrix (clients: 20 80)
-server 7.0.48 | docs {'products': 204426, 'reviews': 500000} | indexes {'products': ['_id_', 'parent_asin_unique'], 'reviews': ['_id_', 'parent_asin_hashed', 'rating_timestamp']}
-using existing parameters results/params/params_500k.json
-docs per shard: [{'shard': 'shard3RS', 'count': 163028}, {'shard': 'shard1RS', 'count': 166041}, {'shard': 'shard2RS', 'count': 170931}] | chunks per shard: [('shard1RS', 2), ('shard2RS', 2), ('shard3RS', 2)]
-explain Q1: SINGLE_SHARD on 1 shard(s), stages=FETCH|IXSCAN|PROJECTION_SIMPLE|SINGLE_SHARD, keys=5 docs=5 returned=5
-explain Q2: SHARD_MERGE on 3 shard(s), stages=FETCH|IXSCAN|PROJECTION_SIMPLE|SHARDING_FILTER|SHARD_MERGE, keys=449 docs=440 returned=440
-[C1] sharded 500k clients=20 Q1 ...
-    9128.82 ops/s | p50 1.954 ms | p95 4.221 ms | p99 5.703 ms | errors 0
-[C1] sharded 500k clients=20 Q2 ...
-    1223.98 ops/s | p50 8.704 ms | p95 61.342 ms | p99 69.415 ms | errors 0
-[C1] sharded 500k clients=20 Q3 ...
-    659.92 ops/s | p50 8.531 ms | p95 86.725 ms | p99 90.292 ms | errors 0
-[C1] sharded 500k clients=20 W1 ...
-    6718.65 ops/s | p50 2.755 ms | p95 4.457 ms | p99 6.554 ms | errors 0
-    cleanup: removed 436902 W1 documents
-[C2] sharded 500k clients=80 Q1 ...
-    7985.7 ops/s | p50 8.712 ms | p95 22.41 ms | p99 31.675 ms | errors 0
-[C2] sharded 500k clients=80 Q2 ...
-    1137.73 ops/s | p50 78.272 ms | p95 117.251 ms | p99 184.441 ms | errors 0
-[C2] sharded 500k clients=80 Q3 ...
-    576.98 ops/s | p50 110.837 ms | p95 203.719 ms | p99 290.011 ms | errors 0
-[C2] sharded 500k clients=80 W1 ...
-    7014.4 ops/s | p50 7.935 ms | p95 39.415 ms | p99 66.056 ms | errors 0
-    cleanup: removed 456854 W1 documents
-### [sharded 500k] Spark batch analytics
-:: loading settings :: url = jar:file:/Users/alemangiu/Downloads/lsdm-ecommerce-mongodb/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
-Ivy Default Cache set to: /Users/alemangiu/.ivy2/cache
-The jars for the packages stored in: /Users/alemangiu/.ivy2/jars
-org.mongodb.spark#mongo-spark-connector_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-7abc115a-56c2-4d00-95bb-d86a4d9862a4;1.0
-	confs: [default]
-	found org.mongodb.spark#mongo-spark-connector_2.12;10.3.0 in central
-	found org.mongodb#mongodb-driver-sync;4.8.2 in central
-	[4.8.2] org.mongodb#mongodb-driver-sync;[4.8.1,4.8.99)
-	found org.mongodb#bson;4.8.2 in central
-	found org.mongodb#mongodb-driver-core;4.8.2 in central
-	found org.mongodb#bson-record-codec;4.8.2 in central
-:: resolution report :: resolve 992ms :: artifacts dl 3ms
-	:: modules in use:
-	org.mongodb#bson;4.8.2 from central in [default]
-	org.mongodb#bson-record-codec;4.8.2 from central in [default]
-	org.mongodb#mongodb-driver-core;4.8.2 from central in [default]
-	org.mongodb#mongodb-driver-sync;4.8.2 from central in [default]
-	org.mongodb.spark#mongo-spark-connector_2.12;10.3.0 from central in [default]
-	---------------------------------------------------------------------
-	|                  |            modules            ||   artifacts   |
-	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-	---------------------------------------------------------------------
-	|      default     |   5   |   1   |   0   |   0   ||   5   |   0   |
-	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-7abc115a-56c2-4d00-95bb-d86a4d9862a4
-	confs: [default]
-	0 artifacts copied, 5 already retrieved (0kB/3ms)
-26/12/03 16:03:31 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-[Stage 0:>                                                          (0 + 0) / 5][Stage 0:>                                                          (0 + 2) / 5][Stage 0:>                  (0 + 2) / 5][Stage 1:>                  (0 + 0) / 4][Stage 0:=======>           (2 + 2) / 5][Stage 1:>                  (0 + 0) / 4][Stage 0:===============>   (4 + 1) / 5][Stage 1:>                  (0 + 1) / 4][Stage 1:>                                                          (0 + 2) / 4][Stage 1:=============================>                             (2 + 2) / 4][Stage 4:================>                                        (18 + 2) / 64][Stage 4:============================>                            (32 + 2) / 64][Stage 4:==============================================>          (52 + 2) / 64]                                                                                [Stage 20:>                                                         (0 + 2) / 4][Stage 20:=============================>                            (2 + 2) / 4]                                                                                [Stage 39:>                                                         (0 + 2) / 4][Stage 39:==============>                                           (1 + 2) / 4]                                                                                run 1: 6.4s  (input partitions: reviews=5)
-run 2: 2.8s  (input partitions: reviews=5)
-run 3: 2.8s  (input partitions: reviews=5)
-{'category': 'All_Beauty', 'n_reviews': 166667, 'n_products': 54948, 'avg_rating': 3.9608980782038437}
-{'category': 'Amazon_Fashion', 'n_reviews': 166666, 'n_products': 117024, 'avg_rating': 3.9722798891195565}
-{'category': 'Appliances', 'n_reviews': 166667, 'n_products': 32454, 'avg_rating': 4.222995554008892}
-### [sharded 500k] native Q3-full pipelines ($lookup)
-server 7.0.48 | docs {'products': 204426, 'reviews': 500000} | indexes {'products': ['_id_', 'parent_asin_unique'], 'reviews': ['_id_', 'parent_asin_hashed', 'rating_timestamp']}
-using existing parameters results/params/params_500k.json
-Q3-full mongo_lookup_join run 1: 22.1s ok
-Q3-full mongo_lookup_join run 2: 22.3s ok
-Q3-full mongo_lookup_join run 3: 22.2s ok
-Q3-full mongo_group_lookup run 1: 5.9s ok
-Q3-full mongo_group_lookup run 2: 5.7s ok
-Q3-full mongo_group_lookup run 3: 5.7s ok
-### [sharded 500k] done
