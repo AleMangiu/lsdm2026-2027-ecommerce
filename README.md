@@ -253,11 +253,11 @@ Inspecting the cluster by hand: `docker exec -it mongos mongosh` then `sh.status
 
 ---
 
-## 9. Team and oral exam
+## 9. Team, division of work and oral exam
 
-The work split, milestones and checklist follow the project guide (Template C). Both students must be able
-to explain every part, in particular: reading an `explain('executionStats')`, why the hashed shard key, and
-every figure of the 2x2 matrix.
+- **Alfredo Segala (1999676)**: NoSQL data modeling, index and shard-key design, Docker Compose setup and initialization scripts for the single-node baseline and sharded cluster (`docker/`), implementation of queries Q1–Q3, and analysis of query execution plans (`explain('executionStats')`) and shard distribution.
+- **Alessandro Mangiucca (2272857)**: PySpark–MongoDB integration (stratified sampling, parallel bulk loading, and distributed batch aggregation in `spark/`), development of the concurrent benchmarking harness (W1 and multi-client load testing in `benchmark/benchmark.py`), execution of the two-scale 2×2 experiments, and statistical/graphical analysis of the results (`benchmark/plot_results.py`).
 
-**AI disclosure (R8)**: the slides must include at least one slide declaring the AI tools used and for what
-(e.g. design, writing/debugging scripts, figures, text revision).
+Both students contributed substantially to design, implementation, and experimental analysis, and are prepared to explain and justify every part of the project at the oral examination—in particular reading `explain('executionStats')`, the hashed shard-key trade-offs, and all figures of the 2×2 matrix.
+
+**AI disclosure (R8)**: AI usage is explicitly disclosed in Slide 16 of `slides/Slides.pdf`.
