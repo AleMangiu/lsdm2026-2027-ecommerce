@@ -83,6 +83,7 @@ scripts/
   run_block.sh                one block of the plan (architecture x scale), fully automated
   run_all.sh                  blocks 1-4 in the guide order + plots
   smoke_test.sh               Milestone 2: 10k mini-sample on both architectures
+  demo.sh                     exam demo: whole pipeline on 10k (prepare -> both blocks -> plots -> real answers)
 spark/
   etl_load.py                 prepare (clean + stratified sample) / load (timed bulk load)
   batch_analytics.py          distributed analytics read from MongoDB
@@ -90,6 +91,7 @@ benchmark/
   queries.py                  Q1, Q2, Q3, W1, Q3-full pipelines, explain helpers
   benchmark.py                multi-threaded runner for the 2x2 matrix
   plot_results.py             figures + summary tables
+  show_results.py             prints the real answers of Q1, Q2, Q3, the Spark analytics and the correctness check
 results/                      CSV, explain JSON, figures (created by the runs)
 ```
 
@@ -120,6 +122,9 @@ scripts/smoke_test.sh
 
 # 3. official runs, ALWAYS on the same physical machine, heavy apps closed
 scripts/run_all.sh            # = blocks 1-4 + plots
+
+# exam demo: the whole pipeline on 10k in a few minutes (writes to results_demo/), then the real query answers
+scripts/demo.sh 2>&1 | tee demo_log.txt
 ```
 
 `run_all.sh` follows exactly the order of the guide (Step 5), loading each dataset once per architecture:
@@ -253,11 +258,11 @@ Inspecting the cluster by hand: `docker exec -it mongos mongosh` then `sh.status
 
 ---
 
-## 9. Team, division of work and oral exam
+## 9. Team and oral exam
 
-- **Alfredo Segala (1999676)**: NoSQL data modeling, index and shard-key design, Docker Compose setup and initialization scripts for the single-node baseline and sharded cluster (`docker/`), implementation of queries Q1–Q3, and analysis of query execution plans (`explain('executionStats')`) and shard distribution.
-- **Alessandro Mangiucca (2272857)**: PySpark–MongoDB integration (stratified sampling, parallel bulk loading, and distributed batch aggregation in `spark/`), development of the concurrent benchmarking harness (W1 and multi-client load testing in `benchmark/benchmark.py`), execution of the two-scale 2×2 experiments, and statistical/graphical analysis of the results (`benchmark/plot_results.py`).
+The work split, milestones and checklist follow the project guide (Template C). Both students must be able
+to explain every part, in particular: reading an `explain('executionStats')`, why the hashed shard key, and
+every figure of the 2x2 matrix.
 
-Both students contributed substantially to design, implementation, and experimental analysis, and are prepared to explain and justify every part of the project at the oral examination—in particular reading `explain('executionStats')`, the hashed shard-key trade-offs, and all figures of the 2×2 matrix.
-
-**AI disclosure (R8)**: AI usage is explicitly disclosed in Slide 16 of `slides/Slides.pdf`.
+**AI disclosure (R8)**: the slides must include at least one slide declaring the AI tools used and for what
+(e.g. design, writing/debugging scripts, figures, text revision).
